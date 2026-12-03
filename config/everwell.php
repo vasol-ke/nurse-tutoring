@@ -14,6 +14,15 @@ return [
     */
     'first_session_guarantee' => (bool) env('FIRST_SESSION_GUARANTEE', false),
 
+    /*
+    | No cron on your hosting? Leave WEB_CRON on and the hourly housekeeping
+    | (freeing slots held by unpaid bookings) runs on normal site traffic.
+    | CRON_TOKEN enables https://your-domain/cron/{token} for a free external
+    | pinger such as cron-job.org.
+    */
+    'web_cron' => (bool) env('WEB_CRON', true),
+    'cron_token' => env('CRON_TOKEN'),
+
     'currency' => env('BOOKING_CURRENCY', 'usd'),
 
     /*

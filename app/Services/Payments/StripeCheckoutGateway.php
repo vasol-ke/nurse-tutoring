@@ -7,14 +7,29 @@ use Stripe\StripeClient;
 
 class StripeCheckoutGateway implements CheckoutGateway
 {
-    public function __construct(private StripeClient $stripe) {}
+    private ?StripeClient $client = null;
+
+    /**
+     * The secret key is resolved lazily so a missing key surfaces as a
+     * catchable error at checkout time instead of breaking the container.
+     */
+    public function __construct(private string $secret) {}
+
+    private function stripe(): StripeClient
+    {
+        if ($this->secret === '') {
+            throw new \RuntimeException('Stripe secret key is not configured (STRIPE_SECRET in .env).');
+        }
+
+        return $this->client ??= new StripeClient($this->secret);
+    }
 
     public function createSession(Payable $payable): CheckoutSession
     {
         $item = $payable->checkoutLineItem();
         $metadata = ['reference' => $payable->checkoutReference(), 'kind' => $payable->checkoutKind()];
 
-        $session = $this->stripe->checkout->sessions->create([
+        $session = $this->stripe()->checkout->sessions->create([
             'mode' => 'payment',
             'customer_email' => $payable->checkoutEmail(),
             'client_reference_id' => $payable->checkoutReference(),
@@ -41,7 +56,7 @@ class StripeCheckoutGateway implements CheckoutGateway
 
     public function retrieveSession(string $sessionId): CheckoutSession
     {
-        return $this->map($this->stripe->checkout->sessions->retrieve($sessionId));
+        return $this->map($this->stripe()->checkout->sessions->retrieve($sessionId));
     }
 
     private function map(StripeSession $session): CheckoutSession

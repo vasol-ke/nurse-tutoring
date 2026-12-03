@@ -25,6 +25,15 @@ Route::bind('docRequest', fn (string $value) => \App\Models\DocumentRequest::whe
 
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
 
+// Cron replacement for hosting without a scheduler: ping this URL hourly.
+Route::get('/cron/{token}', function (string $token) {
+    $expected = (string) config('everwell.cron_token');
+    abort_unless($expected !== '' && hash_equals($expected, $token), 404);
+    \Illuminate\Support\Facades\Artisan::call('everwell:expire-unpaid');
+
+    return response('ok', 200)->header('Content-Type', 'text/plain');
+})->middleware('throttle:10,1')->name('cron');
+
 Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');

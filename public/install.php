@@ -11,8 +11,24 @@
 
 declare(strict_types=1);
 
-// Path to the Laravel app folder (the one holding .env, vendor/ and storage/).
-$appPath = __DIR__.'/..';
+// Find the Laravel app folder (the one holding artisan, .env, vendor/ and storage/).
+// Works whether everwell-app sits next to the web root, inside it, or is the parent.
+$appCandidates = [__DIR__.'/../everwell-app', __DIR__.'/everwell-app', __DIR__.'/..'];
+$appPath = null;
+foreach ($appCandidates as $candidate) {
+    if (is_file($candidate.'/artisan') && is_dir($candidate.'/bootstrap')) {
+        $appPath = realpath($candidate);
+        break;
+    }
+}
+if ($appPath === null) {
+    http_response_code(500);
+    $looked = implode('<br>', array_map(fn ($c) => htmlspecialchars($c), $appCandidates));
+    exit('<!doctype html><meta charset="utf-8"><title>Installer</title><body style="font-family:sans-serif;max-width:640px;margin:40px auto;line-height:1.5">'
+        .'<h1>Cannot find the everwell-app folder</h1>'
+        .'<p>The installer looked in these places and found nothing:</p><p><code>'.$looked.'</code></p>'
+        .'<p>Move the <b>everwell-app</b> folder so it sits next to your public_html folder (recommended), or inside it, then reload this page.</p></body>');
+}
 
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
@@ -52,10 +68,10 @@ if (file_exists($lock)) {
         }
     }
     if (! file_exists($appPath.'/vendor/autoload.php')) {
-        $errors[] = 'The vendor folder is missing. Upload and extract the full deploy zip again.';
+        $errors[] = 'The vendor folder is missing from '.$appPath.'. Upload and extract the full deploy zip again, and check that everwell-app/vendor exists.';
     }
     if (! is_file($envFile)) {
-        $errors[] = 'No .env file found in '.realpath($appPath).'. Rename .env.example to .env and fill it in (turn on "Show hidden files" in File Manager).';
+        $errors[] = 'No .env file found in '.$appPath.'. In that folder, rename .env.example to .env and fill it in (turn on "Show hidden files" in File Manager).';
     } elseif (! is_writable($envFile)) {
         $errors[] = 'The .env file is not writable. Set its permissions to 644 or 664.';
     }

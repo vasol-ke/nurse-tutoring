@@ -79,9 +79,8 @@ These files already point to `../everwell-app`, so you don't need to edit anythi
 
 1. Move the `everwell-app` folder **inside** `public_html`, so you have `public_html/everwell-app/`. It contains an `.htaccess` that blocks web access to it.
 2. Move the contents of the zip's `public_html` folder into your `public_html`, as in Layout B.
-3. Edit `public_html/index.php` (right-click, then **Edit**) and change every `/../everwell-app/` to `/everwell-app/`. There are 3 places.
-4. Edit `public_html/install.php`, find the line `$appPath = __DIR__.'/../everwell-app';`, and change it to `$appPath = __DIR__.'/everwell-app';`.
-5. After installing, check that `https://everwellnursingtutor.com/everwell-app/.env` shows **403 Forbidden**. If it shows the file, stop and use Layout A or B instead.
+3. You don't need to edit anything. `index.php` and `install.php` find `everwell-app` automatically, whether it sits next to `public_html` or inside it.
+4. After installing, check that `https://everwellnursingtutor.com/everwell-app/.env` shows **403 Forbidden**. If it shows the file, stop and use Layout A or B instead.
 
 ## Step 5. Fill in the settings file (.env)
 

@@ -37,9 +37,7 @@ printf 'Require all denied\n' > "$APP/.htaccess"
 
 # Layout B: public files for a fixed public_html folder, pointing at ../everwell-app
 cp -a "$APP/public" "$PUB"
-sed -i "s#__DIR__.'/../#__DIR__.'/../everwell-app/#g" "$PUB/index.php"
-sed -i "s#\$app->handleRequest(Request::capture());#\$app->usePublicPath(__DIR__);\n\$app->handleRequest(Request::capture());#" "$PUB/index.php"
-sed -i "s#^\$appPath = __DIR__.'/..';#\$appPath = __DIR__.'/../everwell-app';#" "$PUB/install.php"
+cp "$ROOT/deploy/stubs/public_html-index.php" "$PUB/index.php"
 
 cp "$ROOT/DEPLOY.md" "$STAGE/DEPLOY.md"
 

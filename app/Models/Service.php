@@ -32,6 +32,11 @@ class Service extends Model
         return $this->hasMany(Booking::class);
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class)->where('is_published', true);
+    }
+
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);

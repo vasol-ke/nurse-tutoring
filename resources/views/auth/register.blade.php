@@ -2,10 +2,12 @@
 @section('title', 'Create account')
 
 @section('content')
-<div class="narrow">
-    <div class="page-head"><h1>Create your account</h1><p class="muted">You'll use it to book sessions and see your tutor's meeting links.</p></div>
-    <form method="POST" action="{{ route('register') }}" class="card">
+<div class="narrow auth-wrap">
+    <form method="POST" action="{{ route('register') }}" class="card auth-card">
         @csrf
+        <img class="logo-mark" src="{{ asset('brand/mark.svg') }}" alt="" width="52" height="52">
+        <h1 class="center" style="font-size:1.75rem">Create your account</h1>
+        <p class="muted center">You'll use it to book sessions and see your tutor's meeting links.</p>
         <div class="form-row"><label for="name">Full name</label><input id="name" name="name" type="text" value="{{ old('name') }}" required autocomplete="name"></div>
         <div class="form-row"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email"></div>
         <div class="form-grid">
@@ -22,8 +24,8 @@
             <div class="form-row"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="new-password" minlength="8"></div>
             <div class="form-row"><label for="password_confirmation">Confirm password</label><input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password"></div>
         </div>
-        <button class="btn" style="width:100%">Create account</button>
-        <p class="muted small" style="text-align:center;margin:1rem 0 0">Already have an account? <a href="{{ route('login') }}">Log in</a></p>
+        <button class="btn btn-teal btn-block">Create account</button>
+        <p class="muted small center" style="margin:1.25rem 0 0">Already have an account? <a href="{{ route('login') }}">Log in</a></p>
     </form>
 </div>
 <script>

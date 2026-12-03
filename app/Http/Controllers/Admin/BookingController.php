@@ -30,15 +30,17 @@ class BookingController extends Controller
 
     public function show(Booking $booking)
     {
-        $booking->load('user', 'service.category');
+        $booking->load('user', 'service.category', 'tutor', 'review');
+        $tutors = \App\Models\Tutor::active()->get();
 
-        return view('admin.bookings.show', compact('booking'));
+        return view('admin.bookings.show', compact('booking', 'tutors'));
     }
 
     public function update(Request $request, Booking $booking)
     {
         $data = $request->validate([
             'status' => ['required', Rule::in(array_keys(Booking::STATUSES))],
+            'tutor_id' => ['nullable', 'exists:tutors,id'],
             'meeting_link' => ['nullable', 'url', 'max:255'],
             'admin_notes' => ['nullable', 'string', 'max:5000'],
             'notify_client' => ['sometimes', 'boolean'],

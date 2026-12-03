@@ -14,7 +14,7 @@ class ServiceController extends Controller
 
         $categories = Category::orderBy('sort_order')
             ->with(['services' => function ($query) use ($search) {
-                $query->active();
+                $query->active()->withAvg('reviews', 'rating')->withCount('reviews');
                 if ($search !== '') {
                     $query->where(fn ($q) => $q
                         ->where('code', 'like', "%{$search}%")
@@ -31,15 +31,20 @@ class ServiceController extends Controller
     public function show(Service $service)
     {
         abort_unless($service->is_active, 404);
-        $service->load('category');
+        $service->load('category')->loadAvg('reviews', 'rating')->loadCount('reviews');
+        $reviews = $service->reviews()->with('user')->latest()->limit(6)->get();
+        $tutors = \App\Models\Tutor::active()->get()
+            ->filter(fn ($t) => in_array(strtolower($service->code), array_map('strtolower', $t->specialtyList()), true))
+            ->take(3);
 
         $related = Service::active()
             ->where('category_id', $service->category_id)
             ->whereKeyNot($service->id)
             ->orderBy('sort_order')
-            ->limit(4)
+            ->limit(3)
+            ->withAvg('reviews', 'rating')->withCount('reviews')
             ->get();
 
-        return view('services.show', compact('service', 'related'));
+        return view('services.show', compact('service', 'related', 'reviews', 'tutors'));
     }
 }

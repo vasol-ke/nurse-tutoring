@@ -29,7 +29,7 @@
                                 </select>
                                 <input type="number" name="hourly_rate" step="0.01" min="1" style="width:110px" placeholder="Custom $" value="{{ $service->hourly_rate_cents ? number_format($service->hourly_rate_cents / 100, 2, '.', '') : '' }}" aria-label="Custom hourly rate">
                                 <label class="check" style="margin:0"><input type="checkbox" name="is_active" value="1" @checked($service->is_active)> <span>Active</span></label>
-                                <button class="btn btn-sm btn-ghost">Save</button>
+                                <button class="btn btn-sm btn-teal">Save</button>
                             </form>
                         </td>
                     </tr>

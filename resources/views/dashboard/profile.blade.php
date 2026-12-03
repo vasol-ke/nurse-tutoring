@@ -15,7 +15,7 @@
                 @endforeach
             </select>
         </div>
-        <button class="btn">Save</button>
+        <button class="btn btn-teal">Save</button>
     </form>
 </div>
 @endsection

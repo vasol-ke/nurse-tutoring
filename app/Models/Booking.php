@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
@@ -33,7 +34,7 @@ class Booking extends Model
     ];
 
     protected $fillable = [
-        'user_id', 'service_id', 'session_type', 'hours', 'scheduled_at', 'timezone',
+        'user_id', 'service_id', 'tutor_id', 'session_type', 'hours', 'scheduled_at', 'timezone',
         'topic', 'notes', 'rate_cents', 'amount_cents', 'currency', 'status',
         'stripe_checkout_session_id', 'stripe_payment_intent_id', 'paid_at',
         'meeting_link', 'admin_notes', 'integrity_agreed_at',
@@ -80,6 +81,21 @@ class Booking extends Model
     public function service(): BelongsTo
     {
         return $this->belongsTo(Service::class);
+    }
+
+    public function tutor(): BelongsTo
+    {
+        return $this->belongsTo(Tutor::class);
+    }
+
+    public function review(): HasOne
+    {
+        return $this->hasOne(Review::class);
+    }
+
+    public function canBeReviewed(): bool
+    {
+        return $this->status === self::STATUS_COMPLETED && ! $this->review()->exists();
     }
 
     public function statusLabel(): string

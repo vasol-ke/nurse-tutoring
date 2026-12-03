@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="container" style="max-width:820px">
-    <div class="page-head"><h1>Policies</h1></div>
+    <div class="page-head"><div class="eyebrow">The fine print, in plain English</div><h1>Policies</h1></div>
 
     <section class="card stack" id="integrity">
         <h2>Academic integrity</h2>
@@ -15,6 +15,9 @@
 
     <section class="card stack section" id="refunds" style="margin-top:1.5rem">
         <h2>Cancellations and refunds</h2>
+        @if (config('everwell.first_session_guarantee'))
+            <p><strong>First-session guarantee.</strong> If your first hour with us isn't a good fit, tell us within 48 hours and choose a full refund for that hour or a free hour with a different tutor.</p>
+        @endif
         <p>Cancel or reschedule free of charge up to 24 hours before your session starts by emailing <a href="mailto:{{ config('everwell.support_email') }}">{{ config('everwell.support_email') }}</a> with your booking reference. Cancellations within 24 hours are refunded at 50%. If we cannot match you with a tutor, you get a full refund.</p>
         <p>Refunds go back to the original card through Stripe and usually arrive within 5 to 10 business days.</p>
     </section>

@@ -9,13 +9,16 @@
 @endphp
 <div class="container">
     <div class="page-head">
+        <div class="eyebrow">Book in about two minutes</div>
         <h1>Book a tutoring session</h1>
-        <p class="muted">Pick a subject and time. You'll pay securely on the next page.</p>
+        <p class="lead">Pick a subject and time. You'll pay securely on the next page.</p>
     </div>
 
     <form method="POST" action="{{ route('bookings.store') }}" id="booking-form" class="layout-2">
         @csrf
         <div class="card">
+          <div class="form-section">
+            <h3><span class="n">1</span> What do you need help with?</h3>
             <div class="form-row">
                 <label for="service_id">Subject</label>
                 <select id="service_id" name="service_id" required>
@@ -52,6 +55,9 @@
                 </div>
             </div>
 
+          </div>
+          <div class="form-section">
+            <h3><span class="n">2</span> When?</h3>
             <div class="form-grid">
                 <div class="form-row">
                     <label for="date">Date</label>
@@ -77,6 +83,9 @@
                 </div>
             </div>
             <p class="hint" style="margin-top:-.5rem">Book at least {{ config('everwell.booking.lead_time_hours') }} hours ahead.</p>
+          </div>
+          <div class="form-section">
+            <h3><span class="n">3</span> Tell your tutor about it</h3>
 
             <div class="form-row">
                 <label for="topic">What do you want to work on?</label>
@@ -95,6 +104,7 @@
                 </label>
                 @error('integrity')<div class="field-error">{{ $message }}</div>@enderror
             </div>
+          </div>
         </div>
 
         <aside class="card summary">
@@ -105,8 +115,13 @@
                 <dt>Hours</dt><dd id="sum-hours">1</dd>
             </dl>
             <div class="total"><span>Total</span><strong id="sum-total">&mdash;</strong></div>
-            <button type="submit" class="btn" style="width:100%;margin-top:1rem">Continue to secure payment</button>
-            <p class="hint" style="text-align:center">Payments by Stripe. Prices in USD.</p>
+            <button type="submit" class="btn btn-block" style="margin-top:1.25rem">Continue to secure payment</button>
+            <ul class="assure">
+                <li>Secure checkout by Stripe</li>
+                <li>{{ config('everwell.first_session_guarantee') ? 'First-session guarantee' : 'Free reschedule up to 24h before' }}</li>
+                <li>Tutor and video link emailed to you</li>
+            </ul>
+            <p class="hint" style="text-align:center">Prices in USD.</p>
         </aside>
     </form>
 </div>

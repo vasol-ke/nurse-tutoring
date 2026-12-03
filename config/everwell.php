@@ -7,6 +7,13 @@ return [
     'support_email' => env('SUPPORT_EMAIL', 'support@everwellnursingtutor.com'),
     'admin_email' => env('ADMIN_EMAIL', 'admin@everwellnursingtutor.com'),
 
+    /*
+    | First-session guarantee: if a client's first hour isn't a good fit, they
+    | get a full refund or a free session with another tutor. Off by default
+    | because it is a business commitment; turn on when you're ready.
+    */
+    'first_session_guarantee' => (bool) env('FIRST_SESSION_GUARANTEE', false),
+
     'currency' => env('BOOKING_CURRENCY', 'usd'),
 
     /*

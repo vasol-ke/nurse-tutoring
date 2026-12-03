@@ -6,28 +6,33 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@hasSection('title')@yield('title') | @endif{{ config('everwell.brand') }}</title>
     <meta name="description" content="@yield('description', 'One-on-one tutoring and exam prep for U.S. nursing students and nurses: TEAS, HESI, NCLEX, RN-to-BSN, MSN, NP boards, DNP and specialty certifications.')">
+    <meta name="theme-color" content="#0E7C7B">
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <meta property="og:title" content="{{ config('everwell.brand') }}">
+    <meta property="og:image" content="{{ asset('brand/logo.svg') }}">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=2">
 </head>
 <body>
 <header class="site-header">
     <div class="container">
-        <a href="{{ route('home') }}" class="logo"><span class="logo-mark">EW</span>{{ config('everwell.brand') }}</a>
-        <nav class="nav">
-            <a href="{{ route('services.index') }}">Services</a>
+        <a href="{{ route('home') }}" class="logo" aria-label="{{ config('everwell.brand') }} home"><img src="{{ asset('brand/logo.svg') }}" alt="{{ config('everwell.brand') }}" width="184" height="42"></a>
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="const n=document.getElementById('site-nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span></span><span></span><span></span></button>
+        <nav class="nav" id="site-nav">
+            <a href="{{ route('services.index') }}">Subjects</a>
+            <a href="{{ route('tutors.index') }}">Tutors</a>
             <a href="{{ route('home') }}#how-it-works">How it works</a>
-            <a href="{{ route('policies') }}">Policies</a>
+            <a href="{{ route('home') }}#faq">FAQ</a>
             @auth
-                @if (auth()->user()->is_admin)
-                    <a href="{{ route('admin.dashboard') }}">Admin</a>
-                @endif
+                @if (auth()->user()->is_admin)<a href="{{ route('admin.dashboard') }}">Admin</a>@endif
                 <a href="{{ route('dashboard') }}">My bookings</a>
                 <form method="POST" action="{{ route('logout') }}">@csrf<button class="link-button" type="submit">Log out</button></form>
-                <a class="btn btn-sm" href="{{ route('bookings.create') }}">Book a session</a>
             @else
                 <a href="{{ route('login') }}">Log in</a>
-                <a class="btn btn-sm" href="{{ route('bookings.create') }}">Book a session</a>
             @endauth
+            <a class="btn btn-sm" href="{{ route('bookings.create') }}">Book a session</a>
         </nav>
     </div>
 </header>
@@ -51,22 +56,46 @@
 </main>
 
 <footer class="site-footer">
-    <div class="container footer-grid">
-        <div>
-            <strong style="color:#fff">{{ config('everwell.brand') }}</strong>
-            <p>One-on-one tutoring, exam prep and study coaching for nursing students and nurses across the United States.</p>
-            <p class="small">We teach and coach. We do not complete graded assignments, quizzes or exams for anyone.</p>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a href="{{ route('home') }}" class="footer-logo"><img src="{{ asset('brand/logo-light.svg') }}" alt="{{ config('everwell.brand') }}"></a>
+                <p>One-on-one tutoring, exam prep and study coaching for nursing students and nurses across the United States.</p>
+                <p class="small">We teach and coach. We never complete graded assignments, quizzes or exams for anyone.</p>
+            </div>
+            <div>
+                <h4>Subjects</h4>
+                <ul>
+                    <li><a href="{{ route('services.show', 'nclex-rn') }}">NCLEX-RN</a></li>
+                    <li><a href="{{ route('services.show', 'ati-teas') }}">ATI TEAS</a></li>
+                    <li><a href="{{ route('services.show', 'fnp') }}">FNP boards</a></li>
+                    <li><a href="{{ route('services.index') }}">All 50 subjects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="{{ route('tutors.index') }}">Our tutors</a></li>
+                    <li><a href="{{ route('home') }}#how-it-works">How it works</a></li>
+                    <li><a href="{{ route('bookings.create') }}">Book a session</a></li>
+                    <li><a href="{{ route('dashboard') }}">My bookings</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="{{ route('policies') }}#integrity">Academic integrity</a></li>
+                    <li><a href="{{ route('policies') }}#refunds">Cancellations and refunds</a></li>
+                    <li><a href="{{ route('policies') }}#privacy">Privacy</a></li>
+                    <li><a href="mailto:{{ config('everwell.support_email') }}">{{ config('everwell.support_email') }}</a></li>
+                </ul>
+            </div>
         </div>
-        <div>
-            <strong style="color:#fff">Explore</strong>
-            <p><a href="{{ route('services.index') }}">All services</a><br><a href="{{ route('bookings.create') }}">Book a session</a><br><a href="{{ route('dashboard') }}">My bookings</a></p>
-        </div>
-        <div>
-            <strong style="color:#fff">Help</strong>
-            <p><a href="{{ route('policies') }}#integrity">Academic integrity</a><br><a href="{{ route('policies') }}#refunds">Refunds</a><br><a href="{{ route('policies') }}#privacy">Privacy</a><br><a href="mailto:{{ config('everwell.support_email') }}">{{ config('everwell.support_email') }}</a></p>
+        <div class="footer-bottom">
+            <span>&copy; {{ date('Y') }} {{ config('everwell.brand') }} &middot; {{ config('everwell.domain') }}</span>
+            <span class="pay-badges">Secure payments by <span>Stripe</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span>
         </div>
     </div>
-    <div class="container small" style="margin-top:1.5rem">&copy; {{ date('Y') }} {{ config('everwell.brand') }} &middot; {{ config('everwell.domain') }}</div>
 </footer>
 </body>
 </html>

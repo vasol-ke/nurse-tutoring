@@ -1,16 +1,22 @@
 @extends('layouts.app')
-@section('title', 'Services')
+@section('title', 'Subjects')
 
 @section('content')
 <div class="container">
     <div class="page-head">
-        <h1>Tutoring and exam prep services</h1>
-        <p class="muted">Hourly one-on-one sessions for every U.S. nursing exam, program and credential.</p>
-        <form method="GET" action="{{ route('services.index') }}" class="filters">
-            <input type="search" name="q" value="{{ $search }}" placeholder="Search e.g. NCLEX, FNP, TEAS" aria-label="Search services">
-            <button class="btn btn-sm" type="submit">Search</button>
+        <div class="eyebrow">{{ $categories->sum(fn ($c) => $c->services->count()) }} subjects</div>
+        <h1>Tutoring and exam prep</h1>
+        <p class="lead">Hourly one-on-one sessions for every U.S. nursing exam, program and credential.</p>
+        <form method="GET" action="{{ route('services.index') }}" class="filters" style="margin-top:1.25rem">
+            <input type="search" name="q" value="{{ $search }}" placeholder="Search e.g. NCLEX, FNP, TEAS" aria-label="Search subjects">
+            <button class="btn btn-teal btn-sm" type="submit">Search</button>
             @if ($search !== '')<a class="btn btn-sm btn-ghost" href="{{ route('services.index') }}">Clear</a>@endif
         </form>
+        @if ($search === '')
+            <nav class="pill-nav" aria-label="Categories">
+                @foreach ($categories as $category)<a href="#{{ $category->slug }}">{{ $category->name }}</a>@endforeach
+            </nav>
+        @endif
     </div>
 
     @forelse ($categories as $category)
@@ -24,7 +30,7 @@
             </div>
         </section>
     @empty
-        <p>No services match "{{ $search }}". <a href="{{ route('services.index') }}">Show all services</a>.</p>
+        <div class="card"><p style="margin:0">No subjects match "{{ $search }}". <a href="{{ route('services.index') }}">Show all subjects</a>.</p></div>
     @endforelse
 </div>
 @endsection

@@ -99,7 +99,7 @@ class BookingController extends Controller
     public function show(Request $request, Booking $booking)
     {
         $this->authorizeOwner($request, $booking);
-        $booking->load('service.category');
+        $booking->load('service.category', 'tutor', 'review');
 
         return view('bookings.show', compact('booking'));
     }

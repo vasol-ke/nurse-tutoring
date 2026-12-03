@@ -13,6 +13,25 @@ Built with Laravel 13, MySQL and plain Blade/CSS (no Node build step, so it runs
 - **Admin dashboard**: revenue, bookings waiting for a tutor, upcoming sessions; booking list with search and status filter; booking detail where you set status, meeting link and internal notes (confirming emails the client); per-service pricing and on/off switch.
 - Emails to the client and admin when a booking is paid, and to the client when it's confirmed.
 - Policies page (academic integrity, refunds, privacy, contact), which Stripe expects a business site to have.
+- **Tutor profiles** (Admin > Tutors): credentials, years in practice, specialties and a "license verified" badge. Active tutors show on the Tutors page, the homepage and matching subject pages; the assigned tutor shows on the client's booking.
+- **Reviews**: clients rate a session once it's marked Completed. Reviews stay hidden until you publish them in Admin > Reviews, and show as first name plus last initial.
+- **First-session guarantee** switch (`FIRST_SESSION_GUARANTEE=true`) that updates the homepage, booking page and refund policy.
+
+## Brand
+
+Logo files are in `public/brand/` (`logo.svg`, `logo-light.svg` for dark backgrounds, `mark.svg` for icons). The palette:
+
+| Role | Color |
+|---|---|
+| Ink (text, footer) | `#10233B` |
+| Teal (primary) | `#0E7C7B` |
+| Deep teal | `#0B5F63` |
+| Mint (soft backgrounds) | `#E8F5F3` |
+| Coral (buttons, highlights) | `#EF5A43` |
+| Sand (page background) | `#FAF8F5` |
+| Gold (star ratings) | `#F5A524` |
+
+Font: Plus Jakarta Sans, loaded from Bunny Fonts.
 
 ## Pricing
 

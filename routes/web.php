@@ -5,8 +5,10 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\StripeWebhookController;
+use App\Http\Controllers\TutorController;
 use App\Http\Middleware\EnsureAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +16,7 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/policies', [PageController::class, 'policies'])->name('policies');
 Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
 Route::get('/services/{service}', [ServiceController::class, 'show'])->name('services.show');
+Route::get('/tutors', [TutorController::class, 'index'])->name('tutors.index');
 
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
 
@@ -37,6 +40,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/bookings/{booking}/pay', [BookingController::class, 'pay'])->name('bookings.pay');
     Route::get('/bookings/{booking}/success', [BookingController::class, 'success'])->name('bookings.success');
     Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
+    Route::post('/bookings/{booking}/review', [ReviewController::class, 'store'])->name('bookings.review');
 });
 
 Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')->group(function () {
@@ -46,4 +50,8 @@ Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')
     Route::put('/bookings/{booking}', [Admin\BookingController::class, 'update'])->name('bookings.update');
     Route::get('/services', [Admin\ServiceController::class, 'index'])->name('services.index');
     Route::put('/services/{service}', [Admin\ServiceController::class, 'update'])->name('services.update');
+    Route::resource('tutors', Admin\TutorController::class)->except('show');
+    Route::get('/reviews', [Admin\ReviewController::class, 'index'])->name('reviews.index');
+    Route::put('/reviews/{review}', [Admin\ReviewController::class, 'update'])->name('reviews.update');
+    Route::delete('/reviews/{review}', [Admin\ReviewController::class, 'destroy'])->name('reviews.destroy');
 });

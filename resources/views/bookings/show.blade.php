@@ -6,7 +6,7 @@
 @section('content')
 <div class="container" style="max-width:820px">
     <div class="page-head">
-        <p class="small"><a href="{{ route('dashboard') }}">My bookings</a></p>
+        <div class="breadcrumbs"><a href="{{ route('dashboard') }}">My bookings</a></div>
         <h1>Booking {{ $booking->reference }} @include('partials.status')</h1>
     </div>
 
@@ -37,6 +37,31 @@
             <p class="notice" style="margin-top:1.5rem">Payment received. We're matching you with a tutor and will email your meeting link before the session.</p>
         @endif
     </div>
+
+    @if ($booking->tutor)
+        <h2 style="font-size:1.25rem;margin-top:2rem">Your tutor</h2>
+        @include('partials.tutor-card', ['tutor' => $booking->tutor, 'bioLimit' => 400])
+    @endif
+
+    @if ($booking->review)
+        <div class="card" style="margin-top:2rem"><h3>Your review</h3>@include('partials.stars', ['rating' => $booking->review->rating])@if ($booking->review->comment)<p style="margin:.5rem 0 0">{{ $booking->review->comment }}</p>@endif</div>
+    @elseif ($booking->canBeReviewed())
+        <form method="POST" action="{{ route('bookings.review', $booking) }}" class="card" style="margin-top:2rem">
+            @csrf
+            <h3>How was your session?</h3>
+            <p class="muted small">Your review helps other nurses find the right help. We show your first name and last initial only.</p>
+            <div class="form-row">
+                <div class="star-input" role="radiogroup" aria-label="Rating">
+                    @for ($i = 5; $i >= 1; $i--)
+                        <input type="radio" id="rating-{{ $i }}" name="rating" value="{{ $i }}" @checked(old('rating') == $i) required><label for="rating-{{ $i }}" title="{{ $i }} star{{ $i > 1 ? 's' : '' }}">★</label>
+                    @endfor
+                </div>
+                @error('rating')<div class="field-error">{{ $message }}</div>@enderror
+            </div>
+            <div class="form-row"><label for="comment">Comments <span class="muted">(optional)</span></label><textarea id="comment" name="comment" maxlength="1500">{{ old('comment') }}</textarea></div>
+            <button class="btn btn-teal">Submit review</button>
+        </form>
+    @endif
 
     <p class="muted small" style="margin-top:1rem">Need to reschedule or cancel a paid session? Email <a href="mailto:{{ config('everwell.support_email') }}?subject=Booking%20{{ $booking->reference }}">{{ config('everwell.support_email') }}</a> with your reference. See our <a href="{{ route('policies') }}#refunds">refund policy</a>.</p>
 </div>

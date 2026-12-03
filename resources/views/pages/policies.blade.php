@@ -8,8 +8,9 @@
     <section class="card stack" id="integrity">
         <h2>Academic integrity</h2>
         <p>{{ config('everwell.brand') }} provides tutoring, exam preparation and study coaching. Our goal is for you to understand the material and pass on your own merit.</p>
-        <p><strong>We will:</strong> explain concepts, walk through practice questions and rationales, help you build a study plan, review drafts you wrote and suggest how to improve them, and run mock exams.</p>
-        <p><strong>We will not:</strong> write or submit assignments, papers, care plans, discussion posts or projects for credit; take quizzes, tests or exams for you; log in to your school or testing accounts; or share live exam content.</p>
+        <p><strong>We will:</strong> explain concepts, walk through practice questions and rationales, help you build a study plan, comment on drafts you wrote and suggest how to improve them, check your APA formatting and citations, help you plan research and find sources to read, explain what an assignment brief and rubric are asking for, and run mock exams.</p>
+        <p><strong>We will not:</strong> write, rewrite, paraphrase or finish assignments, papers, care plans, discussion posts, annotated bibliographies or projects; provide model or sample papers; take quizzes, tests or exams for you; log in to your school or testing accounts; or share live exam content. Feedback is given as comments and suggestions on your own work, never as text to submit.</p>
+        <p>By uploading a file you confirm it is your own work or material your instructor gave you.</p>
         <p>Every client agrees to these terms when booking. We will end and refund any session that asks us to break them, and we may refuse future bookings.</p>
     </section>
 

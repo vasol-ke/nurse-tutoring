@@ -58,8 +58,72 @@ return [
         'exam_prep' => 'Exam prep and practice questions',
         'concept_tutoring' => 'Course concept tutoring',
         'study_plan' => 'Study plan and coaching',
-        'feedback' => 'Feedback on your own draft (you write, we coach)',
+        'assignment_walkthrough' => 'Assignment requirements walkthrough',
+        'feedback' => 'Live feedback on your own draft',
     ],
+
+    /*
+    | Written feedback services. Clients upload their own work or an
+    | assignment brief and get comments back. We never write, rewrite or
+    | complete work that will be submitted for a grade.
+    | pricing "per_1000" charges rate_cents per started 1,000 words.
+    */
+    'support_types' => [
+        'draft_feedback' => [
+            'label' => 'Draft feedback',
+            'summary' => 'Comments on a paper, care plan or project you wrote, covering structure, argument, evidence and clarity.',
+            'pricing' => 'per_1000',
+            'rate_cents' => (int) env('RATE_DRAFT_FEEDBACK_CENTS', 3000),
+            'needs' => 'draft',
+            'includes' => [
+                'Margin comments on structure, argument and use of evidence',
+                'A summary of strengths and the top things to revise',
+                'Pointers on clarity and academic tone, with examples from your text',
+                'Check against your rubric if you upload it',
+            ],
+        ],
+        'apa_review' => [
+            'label' => 'APA formatting and citation review',
+            'summary' => 'We check your paper against APA 7 and flag what to fix: title page, headings, in-text citations and references.',
+            'pricing' => 'per_1000',
+            'rate_cents' => (int) env('RATE_APA_REVIEW_CENTS', 2000),
+            'needs' => 'draft',
+            'includes' => [
+                'Title page, headings, margins and page numbers checked',
+                'In-text citations matched against your reference list',
+                'Reference entries flagged with the APA 7 rule to apply',
+                'A short checklist so you can fix future papers yourself',
+            ],
+        ],
+        'research_help' => [
+            'label' => 'Research and paper planning help',
+            'summary' => 'Help finding and judging sources, building a database search strategy and planning your paper from your own outline or brief.',
+            'pricing' => 'flat',
+            'rate_cents' => (int) env('RATE_RESEARCH_HELP_CENTS', 6000),
+            'needs' => 'brief',
+            'includes' => [
+                'Suggested databases (CINAHL, PubMed and others), keywords and MeSH terms',
+                'A starter list of sources for you to read and evaluate',
+                'Tips on judging evidence levels and source quality',
+                'Feedback on your own outline or plan, if you upload one',
+            ],
+        ],
+    ],
+
+    'turnarounds' => [
+        'standard' => ['label' => 'Standard (5 days)', 'hours' => 120, 'multiplier' => 1.0],
+        'priority' => ['label' => 'Priority (3 days)', 'hours' => 72, 'multiplier' => 1.25],
+        'rush' => ['label' => 'Rush (48 hours)', 'hours' => 48, 'multiplier' => 1.5],
+    ],
+
+    'uploads' => [
+        'max_files' => 5,
+        'max_kb' => 10240,
+        'mimes' => ['pdf', 'doc', 'docx', 'odt', 'rtf', 'txt', 'pptx', 'xlsx'],
+        'max_words' => 20000,
+    ],
+
+    'citation_styles' => ['APA 7', 'APA 6', 'AMA', 'Other'],
 
     'timezones' => [
         'America/New_York' => 'Eastern (ET)',

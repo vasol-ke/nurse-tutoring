@@ -2,7 +2,6 @@
 
 namespace App\Services\Payments;
 
-use App\Models\Booking;
 use Stripe\Checkout\Session as StripeSession;
 use Stripe\StripeClient;
 
@@ -10,33 +9,30 @@ class StripeCheckoutGateway implements CheckoutGateway
 {
     public function __construct(private StripeClient $stripe) {}
 
-    public function createSession(Booking $booking): CheckoutSession
+    public function createSession(Payable $payable): CheckoutSession
     {
-        $booking->loadMissing('service', 'user');
-        $brand = config('everwell.brand');
+        $item = $payable->checkoutLineItem();
+        $metadata = ['reference' => $payable->checkoutReference(), 'kind' => $payable->checkoutKind()];
 
         $session = $this->stripe->checkout->sessions->create([
             'mode' => 'payment',
-            'customer_email' => $booking->user->email,
-            'client_reference_id' => $booking->reference,
+            'customer_email' => $payable->checkoutEmail(),
+            'client_reference_id' => $payable->checkoutReference(),
             'line_items' => [[
-                'quantity' => $booking->hours,
+                'quantity' => $item['quantity'],
                 'price_data' => [
-                    'currency' => $booking->currency,
-                    'unit_amount' => $booking->rate_cents,
-                    'product_data' => [
-                        'name' => "{$booking->service->code} tutoring (1 hour)",
-                        'description' => $booking->sessionTypeLabel().' with '.$brand,
-                    ],
+                    'currency' => $payable->checkoutCurrency(),
+                    'unit_amount' => $item['unit_amount'],
+                    'product_data' => ['name' => $item['name'], 'description' => $item['description']],
                 ],
             ]],
-            'metadata' => ['booking_reference' => $booking->reference],
+            'metadata' => $metadata,
             'payment_intent_data' => [
-                'metadata' => ['booking_reference' => $booking->reference],
-                'description' => "{$brand} booking {$booking->reference}",
+                'metadata' => $metadata,
+                'description' => config('everwell.brand').' '.$payable->checkoutReference(),
             ],
-            'success_url' => route('bookings.success', $booking).'?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('bookings.show', $booking).'?cancelled=1',
+            'success_url' => $payable->checkoutSuccessUrl().'?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => $payable->checkoutCancelUrl(),
             'expires_at' => now()->addMinutes(60)->getTimestamp(),
         ]);
 
@@ -57,7 +53,7 @@ class StripeCheckoutGateway implements CheckoutGateway
             url: $session->url,
             paymentStatus: (string) $session->payment_status,
             paymentIntentId: is_string($intent) ? $intent : $intent?->id,
-            bookingReference: $session->client_reference_id ?? ($session->metadata['booking_reference'] ?? null),
+            bookingReference: $session->client_reference_id ?? ($session->metadata['reference'] ?? null),
         );
     }
 }

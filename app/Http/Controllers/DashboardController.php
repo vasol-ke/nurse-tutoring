@@ -16,7 +16,9 @@ class DashboardController extends Controller
             && in_array($b->status, Booking::ACTIVE_STATUSES, true))->sortBy('scheduled_at');
         $past = $bookings->diff($upcoming);
 
-        return view('dashboard.index', compact('upcoming', 'past'));
+        $requests = $request->user()->documentRequests()->latest()->get();
+
+        return view('dashboard.index', compact('upcoming', 'past', 'requests'));
     }
 
     public function profile(Request $request)

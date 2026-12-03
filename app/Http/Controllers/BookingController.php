@@ -44,8 +44,11 @@ class BookingController extends Controller
             'topic' => ['required', 'string', 'max:200'],
             'notes' => ['nullable', 'string', 'max:2000'],
             'integrity' => ['accepted'],
+            'attachments' => ['array', 'max:3'],
+            'attachments.*' => ['file', 'max:'.config('everwell.uploads.max_kb'), 'mimes:'.implode(',', config('everwell.uploads.mimes'))],
         ], [
-            'integrity.accepted' => 'Please confirm you have read the academic integrity policy.',
+            'integrity.accepted' => 'Please confirm you understand we give feedback and guidance only.',
+            'attachments.*.mimes' => 'Upload PDF, Word, ODT, RTF, TXT, PowerPoint or Excel files.',
         ]);
 
         $start = Carbon::createFromFormat('Y-m-d H:i', "{$data['date']} {$data['time']}", $data['timezone'])->utc();
@@ -66,7 +69,7 @@ class BookingController extends Controller
                 ]);
             }
 
-            return $request->user()->bookings()->create([
+            $booking = $request->user()->bookings()->create([
                 'service_id' => $service->id,
                 'session_type' => $data['session_type'],
                 'hours' => (int) $data['hours'],
@@ -80,6 +83,12 @@ class BookingController extends Controller
                 'status' => Booking::STATUS_PENDING_PAYMENT,
                 'integrity_agreed_at' => now(),
             ]);
+
+            foreach ($request->file('attachments', []) as $file) {
+                \App\Models\Document::store($booking, $file, 'brief', $request->user());
+            }
+
+            return $booking;
         });
 
         return $this->startCheckout($booking, $gateway);
@@ -99,7 +108,7 @@ class BookingController extends Controller
     public function show(Request $request, Booking $booking)
     {
         $this->authorizeOwner($request, $booking);
-        $booking->load('service.category', 'tutor', 'review');
+        $booking->load('service.category', 'tutor', 'review', 'documents');
 
         return view('bookings.show', compact('booking'));
     }

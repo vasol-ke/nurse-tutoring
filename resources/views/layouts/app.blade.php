@@ -13,7 +13,7 @@
     <meta property="og:image" content="{{ asset('brand/logo.svg') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -22,6 +22,7 @@
         <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="const n=document.getElementById('site-nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span></span><span></span><span></span></button>
         <nav class="nav" id="site-nav">
             <a href="{{ route('services.index') }}">Subjects</a>
+            <a href="{{ route('writing.index') }}">Writing support</a>
             <a href="{{ route('tutors.index') }}">Tutors</a>
             <a href="{{ route('home') }}#how-it-works">How it works</a>
             <a href="{{ route('home') }}#faq">FAQ</a>
@@ -61,7 +62,7 @@
             <div>
                 <a href="{{ route('home') }}" class="footer-logo"><img src="{{ asset('brand/logo-light.svg') }}" alt="{{ config('everwell.brand') }}"></a>
                 <p>One-on-one tutoring, exam prep and study coaching for nursing students and nurses across the United States.</p>
-                <p class="small">We teach and coach. We never complete graded assignments, quizzes or exams for anyone.</p>
+                <p class="small">We teach, coach and give feedback on your own work. We never write, complete or take graded assignments, quizzes or exams for anyone.</p>
             </div>
             <div>
                 <h4>Subjects</h4>
@@ -70,6 +71,7 @@
                     <li><a href="{{ route('services.show', 'ati-teas') }}">ATI TEAS</a></li>
                     <li><a href="{{ route('services.show', 'fnp') }}">FNP boards</a></li>
                     <li><a href="{{ route('services.index') }}">All 50 subjects</a></li>
+                    <li><a href="{{ route('writing.index') }}">Draft feedback and APA review</a></li>
                 </ul>
             </div>
             <div>

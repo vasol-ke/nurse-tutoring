@@ -14,7 +14,7 @@
         <p class="lead">Pick a subject and time. You'll pay securely on the next page.</p>
     </div>
 
-    <form method="POST" action="{{ route('bookings.store') }}" id="booking-form" class="layout-2">
+    <form method="POST" action="{{ route('bookings.store') }}" id="booking-form" class="layout-2" enctype="multipart/form-data">
         @csrf
         <div class="card">
           <div class="form-section">
@@ -41,7 +41,7 @@
                     <label for="session_type">Type of help</label>
                     <select id="session_type" name="session_type" required>
                         @foreach (config('everwell.session_types') as $value => $label)
-                            <option value="{{ $value }}" @selected(old('session_type') === $value)>{{ $label }}</option>
+                            <option value="{{ $value }}" @selected(old('session_type', request('type')) === $value)>{{ $label }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -98,9 +98,15 @@
             </div>
 
             <div class="form-row">
+                <label for="attachments">Assignment brief, rubric or your draft <span class="muted">(optional)</span></label>
+                <input type="file" id="attachments" name="attachments[]" multiple accept="{{ collect(config('everwell.uploads.mimes'))->map(fn ($m) => '.'.$m)->join(',') }}">
+                <div class="hint">Helps your tutor prepare, especially for an assignment walkthrough. Up to 3 files.</div>
+                @error('attachments.*')<div class="field-error">{{ $message }}</div>@enderror
+            </div>
+            <div class="form-row">
                 <label class="check">
                     <input type="checkbox" name="integrity" value="1" @checked(old('integrity')) required>
-                    <span>I understand {{ config('everwell.brand') }} provides tutoring and coaching only, and will not complete graded assignments, quizzes or exams for me. I have read the <a href="{{ route('policies') }}#integrity" target="_blank">academic integrity</a> and <a href="{{ route('policies') }}#refunds" target="_blank">refund</a> policies.</span>
+                    <span>I understand {{ config('everwell.brand') }} gives tutoring, feedback and guidance only, and will not write, complete or take any assignment, quiz or exam for me. I have read the <a href="{{ route('policies') }}#integrity" target="_blank">academic integrity</a> and <a href="{{ route('policies') }}#refunds" target="_blank">refund</a> policies.</span>
                 </label>
                 @error('integrity')<div class="field-error">{{ $message }}</div>@enderror
             </div>

@@ -21,6 +21,7 @@
             <dt>When</dt><dd>{{ $booking->localStart()->format('l, F j, Y \a\t g:i A T') }} ({{ $booking->hours }} hour{{ $booking->hours > 1 ? 's' : '' }})</dd>
             <dt>Topic</dt><dd>{{ $booking->topic }}</dd>
             @if ($booking->notes)<dt>Notes</dt><dd style="white-space:pre-line">{{ $booking->notes }}</dd>@endif
+            @if ($booking->documents->isNotEmpty())<dt>Your files</dt><dd>@include('requests._files', ['files' => $booking->documents])</dd>@endif
             <dt>Price</dt><dd>{{ Money::format($booking->rate_cents, $booking->currency) }} &times; {{ $booking->hours }} = <strong>{{ Money::format($booking->amount_cents, $booking->currency) }}</strong></dd>
             @if ($booking->paid_at)<dt>Paid</dt><dd>{{ $booking->paid_at->setTimezone($booking->timezone)->format('M j, Y g:i A T') }}</dd>@endif
             @if ($booking->meeting_link && in_array($booking->status, [Booking::STATUS_CONFIRMED, Booking::STATUS_COMPLETED]))

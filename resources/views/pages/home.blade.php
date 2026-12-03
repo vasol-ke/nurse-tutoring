@@ -13,7 +13,7 @@
         <div>
             <div class="eyebrow">Nursing tutoring, made personal</div>
             <h1>Pass your nursing exams with a tutor <em>in your corner.</em></h1>
-            <p class="lead">One-on-one tutoring and exam prep for every step of a U.S. nursing career, from the TEAS and HESI A2 to the NCLEX, NP boards, DNP coursework and specialty certifications.</p>
+            <p class="lead">One-on-one tutoring, exam prep and expert feedback on your own papers, for every step of a U.S. nursing career: TEAS and HESI A2, NCLEX, RN-to-BSN and MSN coursework, NP boards, DNP projects and specialty certifications.</p>
             <div class="hero-actions">
                 <a class="btn btn-lg" href="{{ route('bookings.create') }}">Book a session @include('partials.icon', ['name' => 'arrow-right', 'size' => 18])</a>
                 <a class="btn btn-lg btn-outline" href="{{ route('services.index') }}">Browse {{ $subjectCount }} subjects</a>
@@ -62,6 +62,23 @@
         @foreach ($featured as $service)
             @include('partials.service-card')
         @endforeach
+    </div>
+</section>
+
+<section class="section container">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">Writing and assignment support</div>
+            <h2>Feedback on the work you wrote</h2>
+            <p>Upload your draft or assignment brief and get clear, expert comments back so you can revise it yourself.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="{{ route('writing.index') }}">How it works &rarr;</a>
+    </div>
+    <div class="grid grid-4">
+        <a class="card" href="{{ route('requests.create', ['type' => 'draft_feedback']) }}"><div class="cat-icon">@include('partials.icon', ['name' => 'chat'])</div><h3>Draft feedback</h3><p class="muted small" style="margin:0">Structure, argument, evidence and clarity.</p></a>
+        <a class="card" href="{{ route('requests.create', ['type' => 'apa_review']) }}"><div class="cat-icon">@include('partials.icon', ['name' => 'clipboard'])</div><h3>APA review</h3><p class="muted small" style="margin:0">Formatting, in-text citations and references.</p></a>
+        <a class="card" href="{{ route('requests.create', ['type' => 'research_help']) }}"><div class="cat-icon">@include('partials.icon', ['name' => 'book'])</div><h3>Research help</h3><p class="muted small" style="margin:0">Search strategy, sources and paper planning.</p></a>
+        <a class="card" href="{{ route('bookings.create', ['type' => 'assignment_walkthrough']) }}"><div class="cat-icon">@include('partials.icon', ['name' => 'video'])</div><h3>Assignment walkthrough</h3><p class="muted small" style="margin:0">Live session on the brief and rubric.</p></a>
     </div>
 </section>
 
@@ -146,7 +163,7 @@
         <div class="seal">@include('partials.icon', ['name' => 'shield', 'stroke' => 1.6])</div>
         <div>
             <h3 style="font-size:1.35rem">Our integrity promise</h3>
-            <p>Our tutors explain concepts, work through practice questions, build study plans and give feedback on drafts you wrote yourself. We never take exams, quizzes or graded assignments for anyone, so your license and your degree are always your own. <a href="{{ route('policies') }}#integrity" style="color:#FFB4A6">Read the policy</a></p>
+            <p>Our tutors explain concepts, work through practice questions, build study plans and give feedback on drafts you wrote yourself. We never write papers, provide model answers, or take exams, quizzes or graded assignments for anyone, so your license and your degree are always your own. <a href="{{ route('policies') }}#integrity" style="color:#FFB4A6">Read the policy</a></p>
         </div>
     </div>
 </section>
@@ -159,7 +176,8 @@
             <details open><summary>How are sessions delivered?</summary><p>Live over video. After you pay, we match you with a tutor for your subject and email a meeting link before the session.</p></details>
             <details><summary>Can I choose my session length?</summary><p>Yes. Book 1 to {{ config('everwell.booking.max_hours') }} hours at a time, starting any hour between {{ config('everwell.booking.first_slot_hour') }} AM and {{ config('everwell.booking.last_slot_hour') - 12 }} PM in your time zone.</p></details>
             <details><summary>What if I need to reschedule?</summary><p>Reschedule or cancel free of charge up to 24 hours before your session. See our <a href="{{ route('policies') }}#refunds">refund policy</a> for details.</p></details>
-            <details><summary>Will you do my assignment or take my exam?</summary><p>No. We're tutors. We'll help you understand the material and review your own work, but we never complete graded work or sit exams for students.</p></details>
+            <details><summary>Can you write my paper or do my assignment?</summary><p>No. We give feedback on work you wrote, help with research and APA, and walk you through what an assignment asks for. We never write, rewrite or complete work for you to submit, and we don't sit exams.</p></details>
+            <details><summary>How does draft feedback work?</summary><p>Upload your draft and the rubric, pick a turnaround, and pay. A nurse educator returns your file with margin comments plus a summary of what to revise. You can ask follow-up questions for 7 days.</p></details>
             <details><summary>Is my payment secure?</summary><p>Yes. Payments are processed by Stripe, a PCI Level 1 provider. Your card details never touch our servers.</p></details>
         </div>
         <aside class="card summary" style="top:96px">

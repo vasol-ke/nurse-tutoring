@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+use App\Services\Payments\Payable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
-class Booking extends Model
+class Booking extends Model implements Payable
 {
     public const STATUS_PENDING_PAYMENT = 'pending_payment';
     public const STATUS_PAID = 'paid';
@@ -96,6 +98,54 @@ class Booking extends Model
     public function canBeReviewed(): bool
     {
         return $this->status === self::STATUS_COMPLETED && ! $this->review()->exists();
+    }
+
+    /** Files the client attached, e.g. an assignment brief for a walkthrough. */
+    public function documents(): MorphMany
+    {
+        return $this->morphMany(Document::class, 'attachable')->latest();
+    }
+
+    public function checkoutReference(): string
+    {
+        return $this->reference;
+    }
+
+    public function checkoutKind(): string
+    {
+        return 'booking';
+    }
+
+    public function checkoutEmail(): string
+    {
+        return $this->user->email;
+    }
+
+    public function checkoutCurrency(): string
+    {
+        return $this->currency;
+    }
+
+    public function checkoutLineItem(): array
+    {
+        $this->loadMissing('service');
+
+        return [
+            'name' => "{$this->service->code} tutoring (1 hour)",
+            'description' => $this->sessionTypeLabel().' with '.config('everwell.brand'),
+            'unit_amount' => $this->rate_cents,
+            'quantity' => $this->hours,
+        ];
+    }
+
+    public function checkoutSuccessUrl(): string
+    {
+        return route('bookings.success', $this);
+    }
+
+    public function checkoutCancelUrl(): string
+    {
+        return route('bookings.show', $this).'?cancelled=1';
     }
 
     public function statusLabel(): string

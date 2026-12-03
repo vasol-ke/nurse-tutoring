@@ -253,9 +253,9 @@ textarea { min-height: 110px; resize: vertical; }
 .summary dt { color: var(--muted); }
 .summary dd { margin: 0; text-align: right; font-weight: 700; }
 .summary .total { border-top: 1px dashed var(--line); padding-top: 1rem; margin-top: 1rem; font-size: 1.35rem; font-weight: 800; display: flex; justify-content: space-between; }
-.summary .assure { list-style: none; padding: 0; margin: 1.25rem 0 0; font-size: .85rem; color: var(--ink-2); }
-.summary .assure li { display: flex; gap: .5rem; padding: .3rem 0; }
-.summary .assure li::before { content: "✓"; color: var(--teal); font-weight: 800; }
+.assure { list-style: none; padding: 0; margin: 1.25rem 0 0; font-size: .9rem; color: var(--ink-2); }
+.assure li { display: flex; gap: .5rem; padding: .3rem 0; }
+.assure li::before { content: "✓"; color: var(--teal); font-weight: 800; }
 .layout-2 { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); align-items: start; }
 @media (max-width: 900px) { .layout-2 { grid-template-columns: 1fr; } .summary { position: static; } }
 .auth-wrap { padding: 3.5rem 0 1rem; }
@@ -306,3 +306,5 @@ td form { margin: 0; }
 .pay-badges span { border: 1px solid rgba(255,255,255,.15); border-radius: 6px; padding: .15rem .5rem; font-size: .75rem; font-weight: 700; color: #E4ECF2; }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+.grid-2x { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .grid-2x { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,49 @@
+<?php
+
+use App\Http\Controllers\Admin;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\StripeWebhookController;
+use App\Http\Middleware\EnsureAdmin;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/policies', [PageController::class, 'policies'])->name('policies');
+Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+Route::get('/services/{service}', [ServiceController::class, 'show'])->name('services.show');
+
+Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/profile', [DashboardController::class, 'profile'])->name('profile');
+    Route::put('/profile', [DashboardController::class, 'updateProfile'])->name('profile.update');
+
+    Route::get('/book', [BookingController::class, 'create'])->name('bookings.create');
+    Route::post('/book', [BookingController::class, 'store'])->name('bookings.store')->middleware('throttle:20,1');
+    Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
+    Route::post('/bookings/{booking}/pay', [BookingController::class, 'pay'])->name('bookings.pay');
+    Route::get('/bookings/{booking}/success', [BookingController::class, 'success'])->name('bookings.success');
+    Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
+});
+
+Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', Admin\DashboardController::class)->name('dashboard');
+    Route::get('/bookings', [Admin\BookingController::class, 'index'])->name('bookings.index');
+    Route::get('/bookings/{booking}', [Admin\BookingController::class, 'show'])->name('bookings.show');
+    Route::put('/bookings/{booking}', [Admin\BookingController::class, 'update'])->name('bookings.update');
+    Route::get('/services', [Admin\ServiceController::class, 'index'])->name('services.index');
+    Route::put('/services/{service}', [Admin\ServiceController::class, 'update'])->name('services.update');
+});

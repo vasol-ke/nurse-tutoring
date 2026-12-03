@@ -1,0 +1,32 @@
+@extends('layouts.app')
+@section('title', 'Policies')
+
+@section('content')
+<div class="container" style="max-width:820px">
+    <div class="page-head"><h1>Policies</h1></div>
+
+    <section class="card stack" id="integrity">
+        <h2>Academic integrity</h2>
+        <p>{{ config('everwell.brand') }} provides tutoring, exam preparation and study coaching. Our goal is for you to understand the material and pass on your own merit.</p>
+        <p><strong>We will:</strong> explain concepts, walk through practice questions and rationales, help you build a study plan, review drafts you wrote and suggest how to improve them, and run mock exams.</p>
+        <p><strong>We will not:</strong> write or submit assignments, papers, care plans, discussion posts or projects for credit; take quizzes, tests or exams for you; log in to your school or testing accounts; or share live exam content.</p>
+        <p>Every client agrees to these terms when booking. We will end and refund any session that asks us to break them, and we may refuse future bookings.</p>
+    </section>
+
+    <section class="card stack section" id="refunds" style="margin-top:1.5rem">
+        <h2>Cancellations and refunds</h2>
+        <p>Cancel or reschedule free of charge up to 24 hours before your session starts by emailing <a href="mailto:{{ config('everwell.support_email') }}">{{ config('everwell.support_email') }}</a> with your booking reference. Cancellations within 24 hours are refunded at 50%. If we cannot match you with a tutor, you get a full refund.</p>
+        <p>Refunds go back to the original card through Stripe and usually arrive within 5 to 10 business days.</p>
+    </section>
+
+    <section class="card stack section" id="privacy" style="margin-top:1.5rem">
+        <h2>Privacy</h2>
+        <p>We collect your name, email, phone number, time zone and the details you share about your studies, only to arrange and deliver your sessions. Payments are processed by Stripe; we never receive or store your card number. We don't sell your data. Email us to see or delete what we hold about you.</p>
+    </section>
+
+    <section class="card stack section" id="contact" style="margin-top:1.5rem">
+        <h2>Contact</h2>
+        <p>{{ config('everwell.brand') }} &middot; {{ config('everwell.domain') }}<br><a href="mailto:{{ config('everwell.support_email') }}">{{ config('everwell.support_email') }}</a></p>
+    </section>
+</div>
+@endsection
